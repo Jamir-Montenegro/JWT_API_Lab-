@@ -1,172 +1,393 @@
-# 📦 API REST CRUD PHP (OOP) + MySQL
+# 🔐 Laboratorio: Desarrollo y Pruebas de una API REST con PHP y Postman
 
+## 📌 Introducción
 
-![Status](https://img.shields.io/badge/Estado-Finalizado-success)
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+Este laboratorio tiene como objetivo construir una API REST en PHP con autenticación basada en tokens JWT (JSON Web Tokens), implementando una arquitectura stateless segura. La aplicación permite gestionar un CRUD completo de productos, protegiendo cada endpoint mediante validación de tokens y asegurando las contraseñas con hashing bcrypt.
 
-¡Esta es la API para gestionar la base de datos de productos!
+---
 
-<img width="1211" height="626" alt="image" src="https://github.com/user-attachments/assets/c45b6455-b713-45b2-b88c-38637ababadf" />
+## 🧠 Arquitectura del Sistema
 
-<br>
-<br>
+### 🔑 Autenticación con JWT
 
-## 🛠️ Stack Tecnológico
+Implementa un sistema de login que genera tokens firmados con la librería `firebase/php-jwt`. Cada token contiene datos del usuario y expira en 1 hora.
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
-![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+### 🛡️ Middleware de Seguridad
 
-<br>
-## 🚀 Inicio Rápido de la API
+Un archivo `seguridad.php` actúa como guardián perimetral, verificando el token JWT antes de permitir el acceso a cualquier recurso de la API.
 
-* ⚙️ **Requisitos:** Necesitas tener instalado WAMP/XAMPP (con PHP 8.1+) y MySQL.
-* ⚙️ **Requisitos:** Necesitas tener instalado Postman.
-* ⬇️ **Instalación:** Clona el repositorio y configura tu base de datos.
-* 🛠️ **Configuración:** Edita 'Modelo/conexion.php' con tus credenciales.
-<br>
-## ✨ Características de la API
+### 📦 CRUD de Productos
 
-* ✅ CRUD completo para la tabla de Productos.
-* 🧭 Enrutamiento centralizado en `index.php`.
-* 🧱 Implementación de Programación Orientada a Objetos (POO).
+Permite crear, listar, actualizar y eliminar productos mediante los métodos HTTP POST, GET, PUT y DELETE, todos protegidos por autenticación JWT.
 
-<br> 
+### 🗄️ Base de Datos
 
-## 🚧 ¿Qué es un método HTTP?
-Un método HTTP, a veces denominado verbo HTTP, indica la acción que la solicitud HTTP espera del servidor consultado. Por ejemplo,
-dos de los métodos HTTP más comunes son 'GET' y 'POST'; una solicitud 'GET' espera recibir información a cambio (normalmente 
-en forma de sitio web), mientras que una solicitud 'POST' suele indicar que el cliente está enviando información al servidor web 
-(como datos de un formulario, por ejemplo, un nombre de usuario y una contraseña). Este ejemplo proporciona los dos métodos.
-<br><br> 
+Almacena usuarios con contraseñas cifradas mediante `password_hash()` con `PASSWORD_BCRYPT`, y productos con código, nombre, precio y cantidad.
 
-## 🧩 ¿Qué es un código de estado HTTP?
-Los códigos de estado HTTP son códigos de 3 dígitos que se utilizan con mayor frecuencia para indicar si una solicitud HTTP
-se ha completado correctamente. Los códigos de estado se dividen en los siguientes 5 bloques:
-* 1. 1xx Informativo
-* 2. Éxito 2xx
-* 3. Redirección 3xx
-* 4. Error del cliente 4xx
-* 5. Error del servidor 5xx
-<br><br> 
+---
 
-## 🚀 ¿Cómo enviar un código de respuesta HTTP?
-* http_response_code(404)
-  <br> <br>
+## 🎯 Objetivo del Laboratorio
 
-## 🛠️ Punto de Acceso a la API
+Desarrollar una API REST segura en PHP que implemente autenticación stateless con JWT, hashing de contraseñas con bcrypt, un punto de entrada único (Front Controller) y pruebas completas con Postman demostrando escenarios positivos y negativos.
 
-* 🔵 Un endpoint es la dirección que un cliente utiliza para comunicarse con un servidor que ofrece una API (Interfaz de Programación de Aplicaciones).<br>
-* 🔵 Un punto final de API es una URL que actúa como punto de contacto entre un cliente y un servidor de API. Los clientes de API envían solicitudes
-a los puntos finales de API para acceder a sus funciones y datos.<br>
-<br><br>
+---
 
-## 🔗  Métodos Endpoints
+## ⚙️ Prerrequisitos
 
-* 🟢 Los endpoints se utilizan en conjunto con métodos HTTP (como GET, POST, PUT, DELETE) para definir la acción que se quiere realizar. <br>
-* 🟢 Los endpoints pueden incluir parámetros (en la URL o en el cuerpo de la solicitud) para especificar datos adicionales que necesita la API para procesar la solicitud. <br>
-* 🟢 Los puntos finales de API son esenciales para el buen funcionamiento y el rendimiento de cualquier aplicación.  <br>
-<br><br> 
+### 🧩 Entorno de Desarrollo
 
-## 🌐 Métodos HTTP
- API-REST-Productos [http://127.0.0.1/ApiRestFull/]  ✨ GET, POST, PUT, DELETE
+* 🐘 PHP 8.0 o superior
+* 🗄️ MySQL o MariaDB
+* 🌐 WampServer o XAMPP
+* 📦 Composer
+* 💻 Visual Studio Code
+* 🧪 Postman
 
-*  GET 👁️ /productos - Obtiene la lista de todos los productos.
+---
 
-*  POST ✨ /productos - Crea un nuevo producto.
+## 📦 Dependencias Utilizadas
 
-*  PUT 📝 /productos/{id} - Actualiza un producto existente por completo.
+Instalar dependencias con Composer:
 
-*  PATCH 🩹 /productos/{id} - Aplica una actualización parcial a un producto.
-
-*  DELETE 🗑️ /productos/{id} - Elimina un producto.
-
-  <br><br>
-
-## 🛠️ ¿Por qué Usar raw y JSON en Postman?
-
-  <img width="1451" height="694" alt="image" src="https://github.com/user-attachments/assets/74bfde14-e400-4060-afeb-79ecb5390512" />
-  <br> <br>
-   Cuando su API REST recibe una petición POST para crear un recurso (un producto, en su caso), necesita que los datos lleguen de
-   una forma que pueda leer y decodificar fácilmente. La combinación de raw y JSON logra esto:
-
-* 1. raw (Cuerpo Crudo/Sin Procesar)
-     Seleccionar raw en la pestaña Body de Postman indica que usted mismo proporcionará el cuerpo de la solicitud como una cadena de texto
-     sin procesar.
-    <ul>
-    <li><strong>Significado:</strong> Es la forma más flexible y estándar para enviar datos estructurados a una API REST, como texto puro, XML, o JSON.</li>
-    <li><strong> En Postman:</strong> Le permite escribir o pegar el objeto JSON directamente en el área de texto.</li>
-    </ul>
-* 2. Json (JavaScript Object Notation)
-     Seleccionar JSON en el menú desplegable junto a raw realiza dos acciones cruciales:
-     A. Formato de Datos: Le dice a Postman que el texto que está escribiendo en el cuerpo raw debe seguir la sintaxis de JSON.
-     B. Configuración de Encabezado (Header): Automáticamente le agrega el encabezado necesario a su petición, el cual es vital
-para que su código PHP funcione 
-       ```bash
-       Content-Type: application/json 
-       ```
-<br><br> 
-     
-## 🛣️ Rutas (Endpoints) 
-
-* **[GET]** `http://127.1.1.1/ApiRestFull` ➡️  Lista todos los productos.
-* **[POST]** `http://127.1.1.1/ApiRestFull` ➡️  Crea un nuevo producto. (Requiere JSON Body)
-
-<br><br>
-
-## 💻 Configurar una Dirección o endpoint válido en Postman 
-
-### ❌🌐Dirección IP Inválida [http://127.0.0.0/ApiRestFull/]
-
-* ❌ 127.0.0.0: Esta es la dirección de red (la base de la subred de loopback) y, en la práctica, no es una dirección
-     válida para un host (un dispositivo) para enviar peticiones HTTP. El sistema operativo y el software de red
-    (como tu servidor web Apache) probablemente ignoraban o no respondían a peticiones dirigidas a esta IP.
-* 🌐 127.0.0.1: Esta es la dirección de "localhost" o "loopback". Es la dirección estándar y universalmente reconocida
-      que usa tu computadora para referirse a sí misma.
-
-* 🌐 Es una dirección de Loopback: Al igual que $127.0.0.1$, cualquier tráfico dirigido a $127.1.1.1$ nunca sale de tu 
-     computadora. El sistema operativo redirige los paquetes directamente de vuelta a la interfaz de red interna.
-* 🌐 Funciona como $127.0.0.1$: Para la mayoría de las aplicaciones y servicios, especialmente en un entorno de desarrollo
-     local (como tu servidor Apache), usar $127.1.1.1$ es funcionalmente idéntico a usar $127.0.0.1$. 
-     Tu servidor web responderá a la petición de la misma manera.
-     <br><br>
-
-## 📚 Cómo usar este repositorio
-
-1. Descarga o clona el repositorio, ubica una carpeta en www -> para WampServer o htdocs  si es Xampp
-  ```bash
-   [https://github.com/Salomon2514/Ejemplo_API_REST.git]
-2. Para correrlos edita el URL de su navegador:  http://127.1.1.1/Carpeta/ o  http://localhost/Carpeta/
+```bash
+composer require firebase/php-jwt --with-all-dependencies
 ```
-<br> <br> 
-## 🔢 Estadísticas
 
-![Creado](https://img.shields.io/badge/Creado-08--04--2025-blue)
-![GitHub watchers](https://img.shields.io/github/watchers/Salomon2514/Ejemplo_API_REST.svg?style=social)
-![Visitas](https://visitor-badge.laobi.icu/badge?page_id=Salomon2514.Ejemplo_API_REST)
+Bibliotecas utilizadas:
 
-<br>
+* `firebase/php-jwt` v7.1 — Generación y validación de tokens JWT
+* PHP PDO — Conexión segura a MySQL con consultas preparadas
+* Composer Autoload PSR-4 — Carga automática de clases
 
-## 👨‍🏫 Autor
+---
 
-**Irina Fong**  
-Docente de Programación  
-Desarrollo Web - Ingeniería Web
-Universidad Tecnológica de Panamá  
+## 🛠️ Configuración del Proyecto
 
-📧 **Email:** irina.fong@utp.ac.pa  
-📧 **Email:** irinafong@gmail.com<br>
-🌐 **GitHub:**(https://github.com/Salomon2514)  
+### 1️⃣ Clonar el repositorio base
 
-<br>
+```bash
+git clone https://github.com/Salomon2514/JWT_API.git EJEMPLOTOKENS
+cd EJEMPLOTOKENS
+```
 
-## 📖 Referencias
+### 2️⃣ Inicializar Composer
 
-- API REST con PHP: [ver aquí](https://www.youtube.com/watch?v=Y9jkkfGjbzQ)  
-- POSTMAN: [ver aquí](https://www.youtube.com/watch?v=qsejysrhJiU)
-- ¿Qué son los códigos HTTP?: [ver aquí](https://www.hostinger.com/co/tutoriales/codigos-http)
-- Una guía completa de los Códigos de Estado de HTTP: [ver aquí](https://kinsta.com/es/blog/codigos-de-estado-de-http/)
+```bash
+composer init
+composer require firebase/php-jwt --with-all-dependencies
+composer dump-autoload
+```
 
+### 3️⃣ Crear archivo de configuración de credenciales
 
+Crear `config.php` en la raíz del proyecto (nunca subir al repositorio):
 
+```php
+<?php
+define('JWT_SECRET_KEY', 'clave_super_secreta_laboratorio_jwt_2026_universidad');
+```
+
+### 4️⃣ Configurar conexión a la base de datos
+
+Editar `Modelo/conexion.php`:
+
+```php
+$sql_host = "localhost";
+$sql_name = "company_info";
+$sql_user = "root";
+$sql_pass = "";
+```
+
+### 5️⃣ Agregar config.php al .gitignore
+
+```
+/vendor/
+config.php
+```
+
+---
+
+## 🗄️ Base de Datos
+
+### Crear Base de Datos y Tablas
+
+```sql
+CREATE DATABASE IF NOT EXISTS company_info;
+USE company_info;
+
+CREATE TABLE IF NOT EXISTS productos (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    codigo   VARCHAR(20)   NOT NULL,
+    producto VARCHAR(100)  NOT NULL,
+    precio   DECIMAL(10,2) NOT NULL,
+    cantidad INT           NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50)  NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+```
+
+### Estructura de la tabla `productos`
+
+La tabla almacena:
+
+* `id` — Identificador único autoincrementable
+* `codigo` — Código del producto
+* `producto` — Nombre del producto
+* `precio` — Precio decimal
+* `cantidad` — Cantidad en inventario
+
+---
+
+## 📁 Estructura del Proyecto
+
+```
+EJEMPLOTOKENS/
+├── Modelo/
+│   ├── conexion.php          # Clase mod_db con PDO
+│   ├── Productos.php         # Modelo ObjProductos (CRUD)
+│   ├── SanitizarEntrada.php  # Sanitización XSS
+│   └── ValidarForm.php       # Validación de formularios
+├── Router/
+│   └── ProductosController.php  # Controlador CRUD
+├── src/
+│   └── AuthService.php       # Clase JWT + Interfaz AuthInterface
+├── vendor/                   # Dependencias Composer
+├── config.php                # Clave secreta JWT (no subir)
+├── seguridad.php             # Middleware verificación de token
+├── login.php                 # Endpoint de autenticación
+├── index.php                 # Front Controller
+├── .gitignore
+└── composer.json
+```
+
+---
+
+## 🔐 Funcionamiento del JWT
+
+### Login / Obtención del Token
+
+1. El cliente envía `usuario` y `clave` por POST.
+2. El sistema verifica las credenciales con `password_verify()`.
+3. Si son válidas, genera un token JWT firmado con HS256.
+4. El cliente recibe el token y lo usa en cada request.
+
+### Acceso a Recursos Protegidos
+
+1. El cliente envía el token en el header `Authorization: Bearer <token>`.
+2. `index.php` llama a `verificarToken()` en `seguridad.php`.
+3. Si el token es válido, se deriva la petición al controlador.
+4. Si el token es inválido o falta, responde `401 Acceso denegado`.
+
+---
+
+## 🚀 Ejecución del Proyecto
+
+Iniciar Apache y MySQL desde WampServer.
+
+Acceder desde Postman:
+
+```
+http://localhost/EJEMPLOTOKENS/
+```
+
+---
+
+## 🧪 Pruebas con Postman
+
+### Obtener Token (Login)
+
+```
+POST http://localhost/EJEMPLOTOKENS/login.php
+Body: x-www-form-urlencoded
+  usuario = admin
+  clave   = admin123
+```
+
+**Respuesta:**
+```json
+{
+  "success": true,
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+}
+```
+
+---
+
+### Escenario Negativo — Sin token (401)
+
+```
+GET http://localhost/EJEMPLOTOKENS/index.php
+Sin header Authorization
+```
+
+**Respuesta:**
+```json
+{
+  "success": false,
+  "message": "Token requerido. Acceso denegado."
+}
+```
+
+---
+
+### POST — Crear Producto
+
+```
+POST http://localhost/EJEMPLOTOKENS/index.php
+Headers: Authorization: Bearer <token>
+         Content-Type: application/json
+Body:
+{
+  "codigo": "A001",
+  "producto": "Mouse optico",
+  "precio": 10.50,
+  "cantidad": 5
+}
+```
+
+**Respuesta:** `201 Created`
+```json
+{ "success": true, "message": "Producto creado exitosamente" }
+```
+
+---
+
+### GET — Listar Productos
+
+```
+GET http://localhost/EJEMPLOTOKENS/index.php
+Headers: Authorization: Bearer <token>
+```
+
+**Respuesta:** `200 OK`
+```json
+{
+  "success": true,
+  "total": 1,
+  "data": [{ "id": 1, "codigo": "A001", "producto": "Mouse optico", ... }]
+}
+```
+
+---
+
+### PUT — Actualizar Producto
+
+```
+PUT http://localhost/EJEMPLOTOKENS/index.php
+Headers: Authorization: Bearer <token>
+         Content-Type: application/json
+Body:
+{
+  "id": 1,
+  "codigo": "A001",
+  "producto": "Mouse inalambrico",
+  "precio": 15.00,
+  "cantidad": 10
+}
+```
+
+**Respuesta:** `200 OK`
+```json
+{ "success": true, "message": "Producto actualizado exitosamente" }
+```
+
+---
+
+### DELETE — Eliminar Producto
+
+```
+DELETE http://localhost/EJEMPLOTOKENS/index.php
+Headers: Authorization: Bearer <token>
+         Content-Type: application/json
+Body:
+{ "id": 1 }
+```
+
+**Respuesta:** `200 OK`
+```json
+{ "success": true, "message": "Producto eliminado exitosamente" }
+```
+
+---
+
+## 🛡️ Medidas de Seguridad Implementadas
+
+* Tokens JWT firmados con HS256 y expiración de 1 hora.
+* Contraseñas almacenadas con `password_hash()` usando `PASSWORD_BCRYPT`.
+* Verificación de contraseñas con `password_verify()`.
+* Consultas preparadas con PDO para prevenir inyección SQL.
+* Sanitización de entradas contra ataques XSS.
+* Archivo `config.php` excluido del repositorio con `.gitignore`.
+* Middleware perimetral que bloquea acceso sin token válido.
+* Respuestas `401 Unauthorized` para accesos no autorizados.
+
+---
+
+## ⚠️ Problemas Encontrados y Soluciones
+
+### ❌ Error: `firebase/php-jwt` bloqueado por aviso de seguridad
+
+**Solución:**
+```bash
+composer require firebase/php-jwt --with-all-dependencies
+```
+
+### ❌ Error: `Class "App\AuthService" not found`
+
+**Solución:**
+Verificar que el namespace en `composer.json` coincida con el del archivo `AuthService.php` y regenerar el autoload:
+```bash
+composer dump-autoload
+```
+
+### ❌ Error: `Provided key is too short`
+
+**Solución:**
+La v7.1 de firebase/php-jwt exige mínimo 32 caracteres en la clave secreta. Usar una clave larga en `config.php`.
+
+### ❌ Error: Tabla `usuarios` no existe
+
+**Solución:**
+Ejecutar el script SQL de creación de tablas en phpMyAdmin antes de hacer el primer login.
+
+### ❌ Estructura anidada al clonar el repo
+
+**Solución:**
+```bash
+xcopy Ejemplo_API_REST-main\*.* . /E /H /Y
+xcopy Ejemplo_API_REST-main\Modelo Modelo /E /H /Y
+xcopy Ejemplo_API_REST-main\Router Router /E /H /Y
+rmdir /S /Q Ejemplo_API_REST-main\Ejemplo_API_REST-main
+```
+
+---
+
+## 📚 Referencias
+
+* https://www.php.net
+* https://getcomposer.org
+* https://github.com/firebase/php-jwt
+* https://github.com/Salomon2514/JWT_API
+* https://www.youtube.com/watch?v=Y9jkkfGjbzQ
+* https://packagist.org
+
+---
+
+## 📅 Fecha de Ejecución
+
+Junio 2026
+
+---
+
+## 👨‍💻 Autor
+
+Este laboratorio ha sido desarrollado por el estudiante de la Universidad Tecnológica de Panamá.
+
+**Nombre:** Jamir Montenegro
+**Correo:** jamir.montenegro@utp.ac.pa
+**Carrera:** Licenciatura en Desarrollo y Gestión de Software
+**Universidad:** Universidad Tecnológica de Panamá (UTP)
