@@ -1,0 +1,19 @@
+{
+    "name": "jamir/crud-api",
+    "description": "Lab JWT API",
+    "type": "project",
+    "require": {
+        "firebase/php-jwt": "^7.1"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "jamir"
+        }
+    ]
+}
